@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Favorite Person 💜</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: white;
+  background:
+    radial-gradient(circle at top, #9d4edd 0%, transparent 45%),
+    linear-gradient(145deg, #16002b, #3c096c, #7b2cbf);
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.panel {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 22px;
+  text-align: center;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 28px;
+  box-shadow: 0 15px 60px #100020aa,
+              0 0 25px #c77dff55;
+  backdrop-filter: blur(15px);
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #f3d9ff;
+  font-size: 32px;
+  text-shadow: 0 0 18px #e0aaff;
+}
+
+.subtitle {
+  color: #ead7ff;
+  line-height: 1.7;
+}
+
+.primary {
+  background: linear-gradient(135deg,#c77dff,#7b2cbf);
+  color: white;
+  padding: 14px 28px;
+  border: 1px solid #e0aaff;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 25px #c77dff66;
+  transition: .3s;
+}
+
+.primary:hover {
+  transform: scale(1.06);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* PASSWORD */
+
+.password-box {
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 310px;
+  background: #ffffff13;
+  border-radius: 20px;
+  border: 1px solid #e0aaff66;
+}
+
+#display {
+  width: 100%;
+  padding: 15px;
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 12px;
+  border: 1px solid #e0aaff;
+  background: #250044;
+  color: white;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 9px;
+}
+
+.keypad button {
+  padding: 15px;
+  font-size: 20px;
+  color: white;
+  background: linear-gradient(145deg,#9d4edd,#5a189a);
+  border: 1px solid #e0aaff;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px #18002b88;
+}
+
+.keypad button:active {
+  transform: scale(.92);
+}
+
+.hint {
+  color: #e0aaff;
+  font-style: italic;
+  margin: 12px;
+}
+
+#feedback {
+  min-height: 25px;
+  font-weight: bold;
+  color: #ffd6ff;
+}
+
+/* ENVELOPES */
+
+.envelopes {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.envelope {
+  padding: 15px 5px;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#f3d9ff,#c77dff);
+  color: #4a087a;
+  cursor: pointer;
+  box-shadow: 0 8px 18px #16002b88;
+  transition: .3s;
+  border: 1px solid white;
+}
+
+.envelope:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 22px #e0aaff;
+}
+
+.envelope .emoji {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+
+.envelope strong {
+  font-size: 14px;
+}
+
+.envelope small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.letter {
+  margin-top: 25px;
+  padding: 25px 20px;
+  background: linear-gradient(145deg,#fff0ff,#e9c7ff);
+  color: #4a087a;
+  border-radius: 15px;
+  box-shadow: 0 10px 35px #17002588;
+  line-height: 1.8;
+  text-align: left;
+  animation: appear .5s ease;
+}
+
+.letter h2 {
+  text-align: center;
+  color: #7b2cbf;
+}
+
+.letter button {
+  display: block;
+  margin: 15px auto 0;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  color: #e0aaff;
+  font-size: 22px;
+  z-index: 1;
+  pointer-events: none;
+  animation: float 7s linear forwards;
+  text-shadow: 0 0 15px #e0aaff;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  font-size: 12px;
+  color: #e0aaff;
+  margin-top: 25px;
+}
+
+@media(max-width:360px) {
+  .envelopes {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+<div class="panel">
+
+<!-- OPENING -->
+
+<section id="home">
+  <div style="font-size:50px">💜</div>
+  <h1>For My Favorite Person</h1>
+
+  <p class="subtitle">
+    I made something special just for you.<br>
+    Are you ready to open your little surprise?
+  </p>
+
+  <button class="primary" onclick="openPassword()">
+    Open Your Surprise 💌
+  </button>
+</section>
+
+<!-- PASSWORD -->
+
+<section id="password" class="hidden">
+
+  <div style="font-size:45px">🔐</div>
+
+  <h1>Secret Passcode</h1>
+
+  <p class="subtitle">
+    Only someone special can unlock this.
+  </p>
+
+  <div class="password-box">
+
+    <input id="display"
+      type="password"
+      inputmode="none"
+      readonly
+      placeholder="•••"
+      maxlength="3">
+
+    <div class="keypad">
+      <button onclick="addNumber('1')">1</button>
+      <button onclick="addNumber('2')">2</button>
+      <button onclick="addNumber('3')">3</button>
+      <button onclick="addNumber('4')">4</button>
+      <button onclick="addNumber('5')">5</button>
+      <button onclick="addNumber('6')">6</button>
+      <button onclick="addNumber('7')">7</button>
+      <button onclick="addNumber('8')">8</button>
+      <button onclick="addNumber('9')">9</button>
+      <button onclick="clearNumber()">⌫</button>
+      <button onclick="addNumber('0')">0</button>
+      <button onclick="checkPassword()">✓</button>
+    </div>
+
+  </div>
+
+  <p class="hint">Hint: "I love you" 💜</p>
+  <p id="feedback"></p>
+
+</section>
+
+<!-- WELCOME -->
+
+<section id="welcome" class="hidden">
+
+  <div style="font-size:55px">💜✨</div>
+
+  <h1>Correct Passcode!</h1>
+
+  <p class="subtitle">
+    Welcome, My Love!<br>
+    You successfully unlocked my little surprise.
+  </p>
+
+  <p>Choose one of the three envelopes below. 💌</p>
+
+  <button class="primary" onclick="showGifts()">
+    See Your Surprises 💜
+  </button>
+
+</section>
+
+<!-- GIFTS -->
+
+<section id="gifts" class="hidden">
+
+  <div style="font-size:45px">💌</div>
+
+  <h1>Three Little Surprises</h1>
+
+  <p class="subtitle">
+    Each envelope holds something special for you.
+  </p>
+
+  <div class="envelopes">
+
+    <div class="envelope" onclick="openLetter('bear')">
+      <span class="emoji">🧸</span>
+      <strong>BEAR</strong>
+      <small>Little Gift</small>
+      <span>💌</span>
+    </div>
+
+    <div class="envelope" onclick="openLetter('letter')">
+      <span class="emoji">💌</span>
+      <strong>LETTER</strong>
+      <small>Monthsary</small>
+      <span>💜</span>
+    </div>
+
+    <div class="envelope" onclick="openLetter('ring')">
+      <span class="emoji">💍</span>
+      <strong>RING</strong>
+      <small>My Promise</small>
+      <span>💌</span>
+    </div>
+
+  </div>
+
+  <div id="letterBox" class="letter hidden">
+    <h2 id="letterTitle"></h2>
+    <p id="letterContent"></p>
+
+    <button class="primary" onclick="closeLetter()">
+      Back to Envelopes 💜
+    </button>
+  </div>
+
+</section>
+
+<div class="footer">
+  Made with love, just for you. ♡
+</div>
+
+</div>
+</div>
+
+<script>
+
+let entered = "";
+
+function showPage(page) {
+  ["home","password","welcome","gifts"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(page).classList.remove("hidden");
+}
+
+function openPassword() {
+  showPage("password");
+}
+
+function addNumber(num) {
+  if(entered.length < 3) {
+    entered += num;
+    document.getElementById("display").value =
+      "•".repeat(entered.length);
+  }
+
+  if(entered.length === 3) {
+    setTimeout(checkPassword,250);
+  }
+}
+
+function clearNumber() {
+  entered = entered.slice(0,-1);
+  document.getElementById("display").value =
+    "•".repeat(entered.length);
+}
+
+function checkPassword() {
+
+  if(entered === "143") {
+
+    document.getElementById("feedback").innerHTML =
+      "💜 Correct! Welcome, My Love! 💜";
+
+    entered = "";
+
+    setTimeout(() => {
+      showPage("welcome");
+    },900);
+
+  } else {
+
+    document.getElementById("feedback").innerHTML =
+      "😢 Wrong passcode! Try again, my love!";
+
+    entered = "";
+    document.getElementById("display").value = "";
+
+  }
+}
+
+function showGifts() {
+  showPage("gifts");
+}
+
+function openLetter(type) {
+
+  const title = document.getElementById("letterTitle");
+  const content = document.getElementById("letterContent");
+
+  const messages = {
+
+    bear: [
+      "🧸 A Little Gift For You",
+      "This little bear is a symbol of my love for you. " +
+      "alam ko na wala akong kayang ibigay na bagay sa'yo. pero alam ko sa sarili ko na kaya kong ibigay ang oras at isang daang pursyento ng pagmamahal ko. " +
+      "kahit wala man ako sa tabi mo, wag ka mag overthink kase mahal na mahal kita"  +
+      " and I'll give you all my love. 💜"
+    ],
+
+    letter: [
+      "💌 Happy Monthsary, My Love!",
+      "First of all, happy monthsary, love! Thank you for " +
+      "being part of my life and for making my ordinary days " +
+      "feel special. I know we have our misunderstandings " +
+      "sometimes, but I hope we never stop choosing each other. " +
+      "I want to make more memories with you, laugh with you, " +
+      "and grow together. Thank you for staying. I love you " +
+      "more than words can explain. Here's to more months " +
+      "and beautiful memories together. MWA! 💜"
+    ],
+
+    ring: [
+      "💍 My Promise To You",
+      "This ring represents a promise from my heart. " +
+      "I promise to keep choosing you, to understand you, " +
+      "to support you, and to never stop making an effort " +
+      "for our relationship. I cannot promise that every day " +
+      "will be perfect, but I promise to face the difficult " +
+      "days with you. No matter what happens, I want us " +
+      "to keep growing together. It's always you. 💜"
+    ]
+
+  };
+
+  title.innerHTML = messages[type][0];
+  content.innerHTML = messages[type][1];
+
+  document.getElementById("letterBox").classList.remove("hidden");
+}
+
+function closeLetter() {
+  document.getElementById("letterBox").classList.add("hidden");
+}
+
+// Floating hearts
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = ["💜","♡","💗","✨"][
+    Math.floor(Math.random()*4)
+  ];
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration =
+    (5 + Math.random()*5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(),10000);
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
